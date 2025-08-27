@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuenta Regresiva - Gimenez</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(to right, #4facfe, #00f2fe);
+      color: #fff;
+      text-align: center;
+      transition: background 1s;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    #countdown {
+      font-size: 2rem;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .celebration {
+      animation: celebration 1s infinite;
+    }
+    @keyframes celebration {
+      0% { background-color: #ff0000; }
+      20% { background-color: #00ff00; }
+      40% { background-color: #0000ff; }
+      60% { background-color: #ffff00; }
+      80% { background-color: #ff00ff; }
+      100% { background-color: #00ffff; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Cuenta regresiva para que Gimenez abandone la Casa de Gran Marcelo</h1>
+  <div id="countdown"></div>
+
+  <script>
+    // Evento: Viernes 29 de agosto de 2025 a las 17:00 hs
+    const eventDate = new Date("2025-08-29T17:00:00").getTime();
+
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance <= 0) {
+        countdownElement.innerHTML = "¡Gimenez ya abandonó la Casa de Gran Marcelo!";
+        document.body.classList.add("celebration");
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
